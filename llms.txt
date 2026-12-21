@@ -1,0 +1,55 @@
+# @raiton/kit-helpdesk
+
+Tickets, SLA clocks, knowledge base, canned responses, CSAT and omnichannel ingestion.
+
+## Install
+
+```bash
+bun add @raiton/kit-helpdesk
+bunx raiton kit-helpdesk init --capabilities tickets,sla,knowledge-base,canned-responses,csat,omnichannel
+```
+
+## Minimal usage
+
+```ts
+HELPDESK_CONVERSATION_NOT_FOUND
+```
+
+## Capabilities
+
+- `foundation` — Kernel, configuration, adapter, plugin, diagnostic, CLI, audit and events.
+- `tickets` — Tickets, statuses, priorities, queues, assignment, messages, history and redaction.
+- `sla` (requires tickets) — Policies, deadlines, pause/resume, breach scanning, warnings and escalations.
+- `knowledge-base` (requires tickets) — Articles, categories, publication, search and feedback.
+- `canned-responses` (requires tickets) — Templates, variables, languages, role permissions and archival.
+- `csat` (requires tickets) — Surveys, sending, collection, expiry, score validation and aggregation.
+- `omnichannel` (requires tickets) — Channels, normalized ingestion, deduplication, replies and conversation redaction.
+
+## Surfaces
+
+- REST: guarded controller `/...` + `HELPDESK_HTTP_CONTRACTS`, public `/helpdesk/health`.
+- CQRS: one command/query and handler per action (`helpdesk.*`).
+- GraphQL: optional guarded resolver delegating to the same services.
+- MCP: `helpdesk.*` tools per capability with scopes; agent tools alias.
+- Studio: `HELPDESK_STUDIO_RESOURCES`.
+- CLI: `raiton kit-helpdesk init|seed|doctor|capabilities|generate`.
+- Jobs: `HELPDESK_JOBS`, `planKitHelpdeskJobs(config)`.
+- Persistence: `KitHelpdeskAdapter`, `MemoryKitHelpdeskAdapter`, `planPersistence`, `writePersistence`.
+
+## Rules
+
+- Fail closed on invalid configuration, missing capabilities/dependencies/secrets, incomplete adapters and authorization.
+- Never cross tenant boundaries; foreign and absent records return not-found.
+- Use action dispatch or explicit service methods through the kernel; surfaces delegate to the same services.
+- No secret or unnecessary PII in events, audit metadata, errors or CLI output.
+- Optional `@raiton/*` peers are injected through hooks; never statically imported.
+
+## Errors
+
+Stable `HELPDESK_*` codes with French default messages, HTTP statuses and docs links: see `docs/errors.md` and `docs/errors.fr.md`.
+
+## Docs
+
+- `README.md` (English) and `README.fr.md` (French)
+- `docs/errors.md` / `docs/errors.fr.md`
+- `AGENTS.md`
