@@ -1,5 +1,6 @@
 import "reflect-metadata"
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {KitHelpdeskRuntime, type KitHelpdeskKernel} from "../kernel.ts"
 import type {HelpdeskContext} from "../types.ts"
 import * as C from "./contracts.ts"
@@ -17,6 +18,7 @@ function ctxOf(payload: Record<string, any>): HelpdeskContext {
   }
 }
 
+@Hookable()
 @CommandHandler(C.TicketsCreateCommand)
 export class TicketsCreateCommandHandler {
   async handle(message: any) {
@@ -24,6 +26,7 @@ export class TicketsCreateCommandHandler {
       kernel().serviceFor("tickets").execute("create", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.TicketsGetQuery)
 export class TicketsGetQueryHandler {
   async handle(message: any) {
@@ -31,6 +34,7 @@ export class TicketsGetQueryHandler {
       kernel().serviceFor("tickets").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.TicketsListQuery)
 export class TicketsListQueryHandler {
   async handle(message: any) {
@@ -38,6 +42,7 @@ export class TicketsListQueryHandler {
       kernel().serviceFor("tickets").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.TicketsUpdateCommand)
 export class TicketsUpdateCommandHandler {
   async handle(message: any) {
@@ -45,6 +50,7 @@ export class TicketsUpdateCommandHandler {
       kernel().serviceFor("tickets").execute("update", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.TicketsReplyCommand)
 export class TicketsReplyCommandHandler {
   async handle(message: any) {
@@ -52,6 +58,7 @@ export class TicketsReplyCommandHandler {
       kernel().serviceFor("tickets").execute("reply", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.TicketsTransitionCommand)
 export class TicketsTransitionCommandHandler {
   async handle(message: any) {
@@ -59,6 +66,7 @@ export class TicketsTransitionCommandHandler {
       kernel().serviceFor("tickets").execute("transition", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.TicketsAssignCommand)
 export class TicketsAssignCommandHandler {
   async handle(message: any) {
@@ -66,6 +74,7 @@ export class TicketsAssignCommandHandler {
       kernel().serviceFor("tickets").execute("assign", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.TicketsMessagesQuery)
 export class TicketsMessagesQueryHandler {
   async handle(message: any) {
@@ -73,6 +82,7 @@ export class TicketsMessagesQueryHandler {
       kernel().serviceFor("tickets").execute("messages", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.TicketsRedactCommand)
 export class TicketsRedactCommandHandler {
   async handle(message: any) {
@@ -80,6 +90,7 @@ export class TicketsRedactCommandHandler {
       kernel().serviceFor("tickets").execute("redact", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.SlaCreatePolicyCommand)
 export class SlaCreatePolicyCommandHandler {
   async handle(message: any) {
@@ -87,6 +98,7 @@ export class SlaCreatePolicyCommandHandler {
       kernel().serviceFor("sla").execute("create-policy", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.SlaUpdatePolicyCommand)
 export class SlaUpdatePolicyCommandHandler {
   async handle(message: any) {
@@ -94,6 +106,7 @@ export class SlaUpdatePolicyCommandHandler {
       kernel().serviceFor("sla").execute("update-policy", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.SlaListPoliciesQuery)
 export class SlaListPoliciesQueryHandler {
   async handle(message: any) {
@@ -101,6 +114,7 @@ export class SlaListPoliciesQueryHandler {
       kernel().serviceFor("sla").execute("list-policies", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.SlaApplyCommand)
 export class SlaApplyCommandHandler {
   async handle(message: any) {
@@ -108,6 +122,7 @@ export class SlaApplyCommandHandler {
       kernel().serviceFor("sla").execute("apply", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.SlaStatusQuery)
 export class SlaStatusQueryHandler {
   async handle(message: any) {
@@ -115,6 +130,7 @@ export class SlaStatusQueryHandler {
       kernel().serviceFor("sla").execute("status", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.SlaPauseCommand)
 export class SlaPauseCommandHandler {
   async handle(message: any) {
@@ -122,6 +138,7 @@ export class SlaPauseCommandHandler {
       kernel().serviceFor("sla").execute("pause", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.SlaResumeCommand)
 export class SlaResumeCommandHandler {
   async handle(message: any) {
@@ -129,6 +146,7 @@ export class SlaResumeCommandHandler {
       kernel().serviceFor("sla").execute("resume", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.SlaScanQuery)
 export class SlaScanQueryHandler {
   async handle(message: any) {
@@ -136,6 +154,7 @@ export class SlaScanQueryHandler {
       kernel().serviceFor("sla").execute("scan", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.KnowledgeBaseCreateArticleCommand)
 export class KnowledgeBaseCreateArticleCommandHandler {
   async handle(message: any) {
@@ -143,6 +162,7 @@ export class KnowledgeBaseCreateArticleCommandHandler {
       kernel().serviceFor("knowledge-base").execute("create-article", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.KnowledgeBaseUpdateArticleCommand)
 export class KnowledgeBaseUpdateArticleCommandHandler {
   async handle(message: any) {
@@ -150,6 +170,7 @@ export class KnowledgeBaseUpdateArticleCommandHandler {
       kernel().serviceFor("knowledge-base").execute("update-article", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.KnowledgeBasePublishCommand)
 export class KnowledgeBasePublishCommandHandler {
   async handle(message: any) {
@@ -157,6 +178,7 @@ export class KnowledgeBasePublishCommandHandler {
       kernel().serviceFor("knowledge-base").execute("publish", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.KnowledgeBaseGetQuery)
 export class KnowledgeBaseGetQueryHandler {
   async handle(message: any) {
@@ -164,6 +186,7 @@ export class KnowledgeBaseGetQueryHandler {
       kernel().serviceFor("knowledge-base").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.KnowledgeBaseSearchQuery)
 export class KnowledgeBaseSearchQueryHandler {
   async handle(message: any) {
@@ -171,6 +194,7 @@ export class KnowledgeBaseSearchQueryHandler {
       kernel().serviceFor("knowledge-base").execute("search", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.KnowledgeBaseFeedbackCommand)
 export class KnowledgeBaseFeedbackCommandHandler {
   async handle(message: any) {
@@ -178,6 +202,7 @@ export class KnowledgeBaseFeedbackCommandHandler {
       kernel().serviceFor("knowledge-base").execute("feedback", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.CannedResponsesCreateCommand)
 export class CannedResponsesCreateCommandHandler {
   async handle(message: any) {
@@ -185,6 +210,7 @@ export class CannedResponsesCreateCommandHandler {
       kernel().serviceFor("canned-responses").execute("create", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.CannedResponsesUpdateCommand)
 export class CannedResponsesUpdateCommandHandler {
   async handle(message: any) {
@@ -192,6 +218,7 @@ export class CannedResponsesUpdateCommandHandler {
       kernel().serviceFor("canned-responses").execute("update", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.CannedResponsesGetQuery)
 export class CannedResponsesGetQueryHandler {
   async handle(message: any) {
@@ -199,6 +226,7 @@ export class CannedResponsesGetQueryHandler {
       kernel().serviceFor("canned-responses").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.CannedResponsesListQuery)
 export class CannedResponsesListQueryHandler {
   async handle(message: any) {
@@ -206,6 +234,7 @@ export class CannedResponsesListQueryHandler {
       kernel().serviceFor("canned-responses").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.CannedResponsesRenderCommand)
 export class CannedResponsesRenderCommandHandler {
   async handle(message: any) {
@@ -213,6 +242,7 @@ export class CannedResponsesRenderCommandHandler {
       kernel().serviceFor("canned-responses").execute("render", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.CannedResponsesDeleteCommand)
 export class CannedResponsesDeleteCommandHandler {
   async handle(message: any) {
@@ -220,6 +250,7 @@ export class CannedResponsesDeleteCommandHandler {
       kernel().serviceFor("canned-responses").execute("delete", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.CsatCreateSurveyCommand)
 export class CsatCreateSurveyCommandHandler {
   async handle(message: any) {
@@ -227,6 +258,7 @@ export class CsatCreateSurveyCommandHandler {
       kernel().serviceFor("csat").execute("create-survey", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.CsatSendCommand)
 export class CsatSendCommandHandler {
   async handle(message: any) {
@@ -234,6 +266,7 @@ export class CsatSendCommandHandler {
       kernel().serviceFor("csat").execute("send", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.CsatSubmitCommand)
 export class CsatSubmitCommandHandler {
   async handle(message: any) {
@@ -241,6 +274,7 @@ export class CsatSubmitCommandHandler {
       kernel().serviceFor("csat").execute("submit", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.CsatGetQuery)
 export class CsatGetQueryHandler {
   async handle(message: any) {
@@ -248,6 +282,7 @@ export class CsatGetQueryHandler {
       kernel().serviceFor("csat").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.CsatAggregateQuery)
 export class CsatAggregateQueryHandler {
   async handle(message: any) {
@@ -255,6 +290,7 @@ export class CsatAggregateQueryHandler {
       kernel().serviceFor("csat").execute("aggregate", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.OmnichannelCreateChannelCommand)
 export class OmnichannelCreateChannelCommandHandler {
   async handle(message: any) {
@@ -262,6 +298,7 @@ export class OmnichannelCreateChannelCommandHandler {
       kernel().serviceFor("omnichannel").execute("create-channel", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.OmnichannelUpdateChannelCommand)
 export class OmnichannelUpdateChannelCommandHandler {
   async handle(message: any) {
@@ -269,6 +306,7 @@ export class OmnichannelUpdateChannelCommandHandler {
       kernel().serviceFor("omnichannel").execute("update-channel", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.OmnichannelListChannelsQuery)
 export class OmnichannelListChannelsQueryHandler {
   async handle(message: any) {
@@ -276,6 +314,7 @@ export class OmnichannelListChannelsQueryHandler {
       kernel().serviceFor("omnichannel").execute("list-channels", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.OmnichannelIngestCommand)
 export class OmnichannelIngestCommandHandler {
   async handle(message: any) {
@@ -283,6 +322,7 @@ export class OmnichannelIngestCommandHandler {
       kernel().serviceFor("omnichannel").execute("ingest", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.OmnichannelReplyCommand)
 export class OmnichannelReplyCommandHandler {
   async handle(message: any) {
@@ -290,6 +330,7 @@ export class OmnichannelReplyCommandHandler {
       kernel().serviceFor("omnichannel").execute("reply", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.OmnichannelMessagesQuery)
 export class OmnichannelMessagesQueryHandler {
   async handle(message: any) {
@@ -297,6 +338,7 @@ export class OmnichannelMessagesQueryHandler {
       kernel().serviceFor("omnichannel").execute("messages", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.OmnichannelRedactConversationCommand)
 export class OmnichannelRedactConversationCommandHandler {
   async handle(message: any) {

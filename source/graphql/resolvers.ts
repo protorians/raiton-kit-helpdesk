@@ -3,6 +3,7 @@ import {Arg, GqlContext, GqlCurrentUser, Mutation, Query, Resolver} from "raiton
 import {Authenticate} from "raiton/auth"
 import {t} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
+import {Hookable} from "raiton/framework"
 import {KitHelpdeskRuntime} from "../kernel.ts"
 import {requestContext} from "../controllers/helpdesk.controller.ts"
 import {HELPDESK_ERRORS, HelpdeskError} from "../errors.ts"
@@ -19,6 +20,7 @@ function requirePrincipal(principal: AuthPrincipal | null): AuthPrincipal {
 }
 
 /** Optional GraphQL surface delegating to the same kernel services and guards as REST/MCP. */
+@Hookable()
 @Resolver("KitHelpdeskQuery")
 @Authenticate("jwt")
 export class KitHelpdeskGraphQLResolver {

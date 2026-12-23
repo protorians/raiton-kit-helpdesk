@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {KitHelpdeskRuntime} from "../kernel.ts"
 import type {HelpdeskContext} from "../types.ts"
 
@@ -16,9 +16,10 @@ function dataOf(data: any): Record<string, any> {
 }
 
 /** MCP tools of @raiton/kit-helpdesk. Tools delegate to the same kernel services as REST, GraphQL and CLI. */
+@Hookable()
 @McpServer({
   name: "helpdesk",
-  version: "0.1.0",
+  version: "0.1.0-beta.2",
   description: "Tickets, SLA clocks, knowledge base, canned responses, CSAT and omnichannel ingestion.",
   path: "/__raiton/mcp/helpdesk",
   exposeDestructive: false,
